@@ -11,7 +11,6 @@ public class Room implements Serializable{
 	private String name;
 	private Room[] roomstogo;
 	private HashMap<String,Item> roomInventory = new HashMap<>();
-	private HashMap<String,NPC> roomPop = new HashMap<>();
 	private Boolean isLocked;
 	
 	//constructor
@@ -64,14 +63,6 @@ public class Room implements Serializable{
 	public void setDescription(String name, String description) {
 		Game.house.put(name, description);
 	}
-	
-	public HashMap<String, NPC> getRoomPop() {
-		return roomPop;
-	}
-
-	public void putRoomPop(String n, NPC p) {
-		roomPop.put(n, p);
-	}
 
 	public String toString() {
 		String s = "";
@@ -84,15 +75,6 @@ public class Room implements Serializable{
 				s += "\n" + a;
 			}
 			s += "\nhere\n";
-		}
-		if(roomPop.size() != 0) {
-			s += "\n\n";
-			Iterator<String> it = roomPop.keySet().iterator();
-			while(it.hasNext()) {
-				String a = it.next();
-				s += "\n" + a;
-			}
-			s += "\nare also here\n";
 		}
 		return s;
 	}

@@ -76,10 +76,9 @@ public class Game {
 							itemName += multcommand[i];
 						}
 					}
-					for (Item thing : inventory) {
-						if (thing.getName().equals(itemName)) {
-							thing.use();
-						}
+					Item thing = getPersonalItem(itemName);
+					if(thing != null) {
+						thing.use();
 					}
 				}
 				else {
@@ -87,64 +86,74 @@ public class Game {
 					}
 				}
 			
-			//open attic safe
+			//open
 			else if (multcommand[0].equals("open")) {
-				if (multcommand.length >= 2 && multcommand[1].equals("Safe")) {
-					location.getItem("Safe").openSafe();
+				if (multcommand.length >= 2) {
+					String itemName = "";
+					for (int i = 1; i < multcommand.length; i++) {
+						if (i < multcommand.length - 1) {
+							itemName += multcommand[i] + " ";
+						} else {
+							itemName += multcommand[i];
+						}
+					}
+					
+					if(location.getItem(itemName) != null){
+						location.getItem(itemName).open();
+					}
+					else{
+						print("The object you are trying to open is not here");
+					}
 				}
-				else {
-					print("you can't open anything here");
+				else{
+					print("open what?");
 				}
 			}
 			
 			else if (multcommand[0].equals("close")) {
-				if (multcommand.length >= 2 && multcommand[1].equals("Safe")) {
-					location.getItem("Safe").closeSafe();
+				if (multcommand.length >= 2) {
+					String itemName = "";
+					for (int i = 1; i < multcommand.length; i++) {
+						if (i < multcommand.length - 1) {
+							itemName += multcommand[i] + " ";
+						} else {
+							itemName += multcommand[i];
+						}
+					}
+					if(location.getItem(itemName) != null){
+						location.getItem(itemName).close();
+					}
+					else{
+						print("The object you are trying to open is not here");
+					}
+				
 				}
 				else {
 					print("you can't close anything here");
 				}
 			}
 			else if (multcommand[0].equals("read")) {
-				if (multcommand.length >=2 && multcommand[1].equals("Notebook")){
-					Item hasNotebook = null;
-					for (int i = 0; i < inventory.size(); i++) {
-						if (inventory.get(i).getName().equals("Notebook")) {
-							hasNotebook = inventory.get(i);
+				if (multcommand.length >=2){
+					String itemName = "";
+					for (int i = 1; i < multcommand.length; i++) {
+						if (i < multcommand.length - 1) {
+							itemName += multcommand[i] + " ";
+						} else {
+							itemName += multcommand[i];
 						}
 					}
-					if (hasNotebook != null) {
-						hasNotebook.read();
+					Item thing = getPersonalItem(itemName);
+					if(thing != null) {
+						thing.read();
 					}
 					else{
-						print("fail");
+						print("nothing to read");
 					}
 				}
 				else {
-					print("nothing to read");
+					print("read what");
 				}
 			}
-			
-			else if (multcommand[0].equals("talk")  && multcommand[1].equals("to")) {
-				if (multcommand.length >= 2) {
-					String npcName = "";
-					for (int i = 2; i < multcommand.length; i++) {
-						if (i < multcommand.length - 1) {
-							npcName += multcommand[i] + " ";
-						} else {
-							npcName += multcommand[i];
-						}
-					}
-					if(location.getRoomPop().get(npcName) != null) {
-						location.getRoomPop().get(npcName).talk();
-					}
-					
-				}
-				else {
-					print("talking to ghosts?");
-					}
-				}
-			else if (command)
 			
 			//load game
 			else if (command.equals("load")) {
@@ -205,20 +214,20 @@ public class Game {
 	}
 
 	public static void takeItem(String itemName) {
+		Item thing = location.getItem("itemName");
 		if (location.getItem(itemName) != null) {
-			if (itemName.equals(location.getItem(itemName).toString())) {
-				if (location.getItem(itemName).canCarry() == true) {
-					inventory.add(location.getItem(itemName));
-					print("you take the " + location.getItem(itemName).getName() + " with you" + "\n");
+			if(thing.canCarry()){
+					inventory.add(thing);
+					print("you take the " + thing.getName() + " with you" + "\n");
 					location.removeItem(itemName);
-				} else {
+			}
+			else {
 					print("you can't carry " + location.getItem(itemName).getName());
 				}
-			} else {
-				print("you look for the " + itemName + " but didn't find it");
-			}
-		} else {
-			print("there is nothing to take");
+		}
+
+		else {
+			print("you look for the " + itemName + " but didn't find it");
 		}
 	}
 
@@ -251,8 +260,13 @@ public class Game {
 		return location;
 	}
 
-	public static ArrayList<Item> getInventory() {
-		return inventory;
+	public static Item getPersonalItem(String i) {
+		for(Item thing : inventory) {
+			if(thing.getName() == i){
+				return thing;
+			}
+		}
+		return null;
 	}
 	public static void rmItem(Item i) {
 		inventory.remove(i);

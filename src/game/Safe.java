@@ -11,11 +11,11 @@ public class Safe extends Item {
 	}
 
 	@Override
-	public void openSafe() {
+	public void open() {
 		if (openState == false) {
 			Game.print("you opened the safe");
 			openState = true;
-			if(Game.getInventory().indexOf("Notebook") == -1) {
+			if(Game.getPersonalItem("Notebook") == null) {
 				Item Notebook = new notebook("Notebook", true);
 				Game.getLocation().addItem(Notebook);
 				Game.print("inside the safe there is a notebook");
@@ -30,10 +30,13 @@ public class Safe extends Item {
 	}
 
 	@Override
-	public void closeSafe() {
+	public void close() {
 		if(openState == true) {
 			openState = false;
 			Game.print("you closed the safe");
+		}
+		else{
+			Game.print("It's already closed");
 		}
 	}
 }

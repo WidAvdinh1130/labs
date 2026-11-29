@@ -22,10 +22,10 @@ public class Item implements Serializable{
     	public boolean canCarry(){
     		return carry;
     	}
-    	public void openSafe()	 {
-    		Game.print("If you open it, you break it");
+    	public void open()	 {
+    		Game.print("you can't open anything");
     	}
-    	public void closeSafe() {
+    	public void close() {
     		Game.print("You can't close anything");
     	}
     	public void read() {

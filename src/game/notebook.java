@@ -1,26 +1,23 @@
 package game;
 
-public class notebook extends Item{
-	private boolean opened;
+public class notebook extends Item {
+	private boolean gotCode;
+
 	public notebook(String n, Boolean c) {
 		super(n, c);
-		opened=false;
+		gotCode = false;
 	}
-	@Override
-	public void openSafe() {
-		Game.print("you oppened the notebook");
-		if(opened == false) {
-			read();
-		}
-		else {
-			Game.print("you got a code already");
-		}
-	}
+
 	@Override
 	public void read() {
-		Game.print("you read the notebook and got a code");
-		Item code = new Item("Code", true);
-		Game.inventory.add(code);
-		opened = true;
+		if (gotCode == false) {
+			Game.print("you read the notebook and got a code");
+			Item code = new Item("Code", true);
+			Game.inventory.add(code);
+			gotCode = true;
+		}
+		else{
+			Game.print("code already aquired");
+		}
 	}
 }
