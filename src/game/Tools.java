@@ -14,7 +14,7 @@ public class Tools extends Item {
 			else {
 				Game.getLocation().getExit(4).setLocked(false);
 				usedTool = true;
-				Game.print("You Use the Tools in the Bedroom, The Attic now oppens");
+				Game.print("You Use the Tools in the Bedroom, The Attic now opens");
 			}
 		}
 		else

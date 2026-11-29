@@ -40,7 +40,7 @@ public class Game {
 				print("your are carrying:");
 				if (inventory.size() != 0) {
 					for (Item item : inventory) {
-						print(item);
+						print(item.getName());
 					}
 				} else {
 					print("nothing");
@@ -80,11 +80,15 @@ public class Game {
 					if(thing != null) {
 						thing.use();
 					}
-				}
-				else {
-					print("use what");
+					else{
+						print("you dont have the object to use");
 					}
 				}
+
+				else {
+					print("use what");
+				}
+			}
 			
 			//open
 			else if (multcommand[0].equals("open")) {
@@ -124,7 +128,7 @@ public class Game {
 						location.getItem(itemName).close();
 					}
 					else{
-						print("The object you are trying to open is not here");
+						print("The object you are trying to close is not here");
 					}
 				
 				}
@@ -214,18 +218,17 @@ public class Game {
 	}
 
 	public static void takeItem(String itemName) {
-		Item thing = location.getItem("itemName");
-		if (location.getItem(itemName) != null) {
+		Item thing = location.getItem(itemName);
+		if (thing != null) {
 			if(thing.canCarry()){
 					inventory.add(thing);
 					print("you take the " + thing.getName() + " with you" + "\n");
 					location.removeItem(itemName);
 			}
 			else {
-					print("you can't carry " + location.getItem(itemName).getName());
+					print("object too heavy");
 				}
 		}
-
 		else {
 			print("you look for the " + itemName + " but didn't find it");
 		}
@@ -262,7 +265,7 @@ public class Game {
 
 	public static Item getPersonalItem(String i) {
 		for(Item thing : inventory) {
-			if(thing.getName() == i){
+			if(thing.getName().equals(i)){
 				return thing;
 			}
 		}
