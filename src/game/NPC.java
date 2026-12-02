@@ -24,6 +24,9 @@ public class NPC implements Serializable {
 	public void talk() {
 		Game.print("You can't talk to Bobo");
 	}
+		public void give(Item i) {
+		Game.print("they don't want your stuff");
+	}
 	public int getResponse(String[] responses) {
 		for (String option : responses) {
 			Game.print(option);

@@ -64,7 +64,7 @@ public class Room implements Serializable{
 	public void setDescription(String name, String description) {
 		Game.house.put(name, description);
 	}
-		public HashMap<String, NPC> getRoomPop() {
+	public HashMap<String, NPC> getRoomPop() {
 		return roomPop;
 	}
 

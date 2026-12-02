@@ -158,24 +158,48 @@ public class Game {
 					print("read what");
 				}
 			}
-			else if (multcommand[0].equals("talk")) {
-				if (multcommand.length >= 1) {
+			else if (multcommand[0].equals("talk")  && multcommand[1].equals("to")) {
+				if (multcommand.length >= 3) {
 					String npcName = "";
-					for (int i = 1; i < multcommand.length; i++) {
+					for (int i = 2; i < multcommand.length; i++) {
 						if (i < multcommand.length - 1) {
 							npcName += multcommand[i] + " ";
-						}
-						else {
+						} else {
 							npcName += multcommand[i];
 						}
 					}
 					if(location.getRoomPop().get(npcName) != null) {
 						location.getRoomPop().get(npcName).talk();
 					}
+					else {
+						print("who the hell is that");
+					}
 					
 				}
 				else {
 					print("talking to ghosts?");
+					}
+			}
+			else if (multcommand[0].equals("give")) {
+				if (multcommand.length >= 3) {
+					String npcName = multcommand[1];
+					String itemName = "";
+					for (int i = 2; i < multcommand.length; i++) {
+						if (i < multcommand.length - 1) {
+							itemName += multcommand[i] + " ";
+						} else {
+							itemName += multcommand[i];
+						}
+					}
+					if(location.getRoomPop().get(npcName) != null) {
+						location.getRoomPop().get(npcName).give(getPersonalItem(itemName));
+					}
+					else {
+						print("who the hell is that");
+					}
+				}
+				else {
+					print("give what to who?");
 				}
 			}
 			
