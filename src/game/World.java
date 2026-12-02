@@ -23,6 +23,9 @@ public class World {
 		Item couch = new Item("Couch", false);
 		Item coffee_table = new Item("Coffee Table", false);
 		
+		NPC pootisbird = new pootis();
+		kitchen.putRoomPop(pootisbird.getName(), pootisbird);
+
 		livingRoom.addItem(music_box);
 		kitchen.addItem(flashlight);
 		kitchen.addItem(knife);

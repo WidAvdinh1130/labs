@@ -158,6 +158,26 @@ public class Game {
 					print("read what");
 				}
 			}
+			else if (multcommand[0].equals("talk")) {
+				if (multcommand.length >= 1) {
+					String npcName = "";
+					for (int i = 1; i < multcommand.length; i++) {
+						if (i < multcommand.length - 1) {
+							npcName += multcommand[i] + " ";
+						}
+						else {
+							npcName += multcommand[i];
+						}
+					}
+					if(location.getRoomPop().get(npcName) != null) {
+						location.getRoomPop().get(npcName).talk();
+					}
+					
+				}
+				else {
+					print("talking to ghosts?");
+				}
+			}
 			
 			//load game
 			else if (command.equals("load")) {
@@ -175,6 +195,7 @@ public class Game {
 		input.close();
 		print("goodbye");
 	}
+	
 
 	private static void saveGame() {
 		try {
